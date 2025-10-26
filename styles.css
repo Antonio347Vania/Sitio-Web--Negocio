@@ -1,0 +1,283 @@
+/* Importar fuentes */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Open+Sans:wght@400;700&display=swap');
+
+/* Variables de Color y Fuentes */
+:root {
+    --header-bg-color: #fc9458; --header-border-color: #6bb0ae;
+    --main-bg-color: #ffffff; --footer-bg-color: #ec7c31e1;
+    --text-color: #333; --heading-color: #666;
+    --orange-pattern-color: #ee7841; --sidebar-bg-color: #88c9c7;
+    --sidebar-text-color: #ffffff; --sidebar-hover-color: #6bb0ae;
+    --sidebar-login-bg: #f3773d; --sidebar-login-text: #ffffff;
+    --product-title-color: #555; --product-description-color: #777;
+}
+
+/* Estilos base del cuerpo */
+body {
+    margin: 0;
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-color);
+    background-color: var(--main-bg-color);
+    overflow-x: hidden;
+}
+
+/* Agrupación de selectores con la fuente 'Fredoka One' */
+header h1, .login-button-header a, .sidebar ul li a, .products-section h2, .page-content h2, footer,
+.contact-info h3, .contact-form-container h3, .social-media h3, .contact-form .submit-button {
+    font-family: 'Fredoka One', cursive;
+}
+
+/* Agrupación de selectores con transiciones */
+.cassette-headphones-mobile-icon, .sidebar ul li a, .product-item, 
+.contact-form .submit-button, .social-media .social-icon, .login-button-header a {
+    transition: all 0.3s ease;
+}
+
+/* Layout Principal */
+.main-layout-container { display: flex; min-height: 100vh; }
+.content-wrapper { flex-grow: 1; display: flex; flex-direction: column; }
+
+/* Estilos del Encabezado */
+header {
+    background-color: var(--header-bg-color);
+    border-bottom: 5px solid var(--header-border-color);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+.header-content { display: flex; align-items: center; }
+.vinyl-icon { width: 60px; margin-right: 15px; }
+header h1 {
+    color: var(--heading-color);
+    font-size: 2.5em;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* Botón de Iniciar Sesión (visible en escritorio) */
+.login-button-header { display: none; margin-left: auto; }
+.login-button-header a {
+    background-color: var(--sidebar-login-bg);
+    color: var(--sidebar-login-text);
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 1.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.login-button-header a:hover { background-color: #c97a58; }
+
+/* Icono del menú hamburguesa (móvil) */
+.menu-toggle-icon {
+    display: flex;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 1001;
+    margin-left: 20px;
+}
+.menu-toggle-icon:hover { opacity: 0.8; }
+.cassette-headphones-mobile-icon { width: 30px; height: 30px; }
+.menu-toggle-icon.active .cassette-headphones-mobile-icon { transform: rotate(90deg); }
+
+/* Barra lateral de navegación */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 280px;
+    height: 100vh;
+    background-color: var(--sidebar-bg-color);
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+}
+.sidebar.active { right: 0; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+.sidebar-header { padding: 15px 0 30px; }
+.sidebar ul { list-style: none; padding: 0; margin: 0; }
+.sidebar ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--sidebar-text-color);
+    text-decoration: none;
+    font-size: 1.1em;
+    text-transform: uppercase;
+}
+.sidebar ul li a:hover {
+    background-color: var(--sidebar-hover-color);
+    color: var(--header-bg-color);
+}
+
+/* Contenido Principal */
+main {
+    flex-grow: 1;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Títulos de sección y Grid de productos */
+.products-section h2, .page-content h2 {
+    color: var(--orange-pattern-color);
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+.products-section { position: relative; padding-bottom: 80px; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    justify-items: center;
+}
+.product-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    max-width: 220px;
+    box-sizing: border-box;
+}
+.product-item:hover { transform: translateY(-5px); }
+.product-item img {
+    max-width: 100%;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+.product-item .product-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 0 0 5px 0;
+    color: var(--product-title-color);
+}
+.product-item .product-description {
+    font-size: 0.9em;
+    color: var(--product-description-color);
+    margin: 0;
+}
+.cassette-headphones-icon {
+    display: none;
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
+/* Pie de página */
+footer {
+    background-color: var(--footer-bg-color);
+    padding: 20px;
+    text-align: center;
+    color: var(--heading-color);
+    font-size: 1.1em;
+    margin-top: 50px;
+    position: relative;
+    overflow: hidden;
+}
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+        linear-gradient(45deg, var(--orange-pattern-color) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--orange-pattern-color) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--orange-pattern-color) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--orange-pattern-color) 75%);
+    background-size: 20px 20px;
+    opacity: 0.15;
+    z-index: 1;
+}
+footer p { position: relative; z-index: 2; margin: 0; }
+
+/* Página de Contacto */
+.contact-page { text-align: left; }
+.contact-page h2 { text-align: center; }
+.contact-intro { font-size: 1.1em; line-height: 1.6; margin-bottom: 30px; }
+
+/* Contenedores de información de contacto */
+.contact-info, .contact-form-container, .social-media {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.contact-info h3, .contact-form-container h3, .social-media h3 {
+    color: var(--orange-pattern-color);
+    font-size: 1.5em;
+    margin: 0 0 20px 0;
+    text-align: center;
+}
+.contact-form .form-group { margin-bottom: 20px; }
+.contact-form label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--product-title-color); }
+
+/* Campos del formulario */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form .submit-button {
+    background-color: var(--sidebar-login-bg);
+    color: var(--sidebar-login-text);
+    border: none;
+    border-radius: 5px;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: block;
+    width: auto;
+    margin: 0 auto;
+}
+.contact-form .submit-button:hover { background-color: #c97a58; }
+
+/* Redes Sociales */
+.social-media { text-align: center; }
+.social-media a { margin: 0 15px; display: inline-block; }
+.social-icon { width: 40px; }
+.social-media .social-icon:hover { transform: scale(1.1); }
+
+/* Media Queries para Tablets y Escritorios (Responsive) */
+@media (min-width: 768px) {
+    .menu-toggle-icon { display: none; }
+    .login-button-header { display: block; order: 2; }
+    .main-layout-container { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: auto 1fr auto; }
+    .sidebar { position: static; grid-column: 1 / 2; grid-row: 1 / 4; width: auto; height: 100%; box-shadow: none; padding: 40px 0 0 20px; }
+    .sidebar-header { padding: 0 0 40px 0; }
+    .sidebar ul li a { padding: 10px 0 10px 10px; }
+    .content-wrapper { grid-column: 2 / 3; grid-row: 1 / 4; }
+    header { justify-content: flex-start; }
+    main { padding: 40px; max-width: none; margin: 0; }
+    footer { margin-top: 0; }
+    .cassette-headphones-icon { display: block; top: 20px; right: 40px; transform: none; width: 120px; }
+    /* Ajustes de contacto para escritorio */
+    .contact-form-container h3, .contact-info h3, .social-media h3, .contact-page { text-align: left; }
+    .contact-form .submit-button { margin: 0; }
+}
+
+@media (min-width: 1024px) {
+    header h1 { font-size: 3em; }
+    .vinyl-icon { width: 80px; }
+    .products-section h2, .page-content h2 { font-size: 2.5em; }
+    .product-grid { grid-template-columns: repeat(4, 1fr); }
+    .cassette-headphones-icon { width: 150px; }
+}
